@@ -4,556 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090611">
 <title>NOVA AI</title>
-
 <style>
-:root {
-  --bg:#090611;
-  --panel:#151020;
-  --purple:#9147ff;
-  --light:#c7a3ff;
-  --text:#fff;
-  --muted:#aaa1b8;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-button,input,textarea {font:inherit}
-button {
-  cursor:pointer;
-  border:0;
-  border-radius:12px;
-  padding:13px 17px;
-  color:white;
-  background:var(--purple);
-  font-weight:bold;
-}
-button:disabled {opacity:.5;cursor:not-allowed}
-input,textarea {
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  color:white;
-  background:#21182e;
-  border:1px solid #49375f;
-  border-radius:10px;
-}
-header {
-  padding:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #30223e;
-}
-.logo {
-  font-size:25px;
-  font-weight:900;
-  color:#bd8cff;
-  letter-spacing:2px;
-}
-small,.muted {color:var(--muted)}
-main {max-width:1000px;margin:auto;padding:20px}
-.panel {
-  background:var(--panel);
-  border:1px solid #30223e;
-  border-radius:18px;
-  padding:20px;
-  margin:15px 0;
-}
-.center {text-align:center}
-.hidden {display:none!important}
-.hero {padding:35px 15px;text-align:center}
-.hero h1 {font-size:36px}
-.gradient {
-  background:linear-gradient(90deg,#a65cff,#e0b8ff);
-  color:transparent;
-  background-clip:text;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:13px;
-}
-.tool {
-  background:#1b1428;
-  border:1px solid #48345f;
-  border-radius:16px;
-  padding:20px 12px;
-  text-align:center;
-  min-height:115px;
-}
-.tool span {display:block;font-size:27px;margin-bottom:12px}
-.primary {width:100%;margin-top:10px}
-.secondary {
-  background:#30213f;
-  border:1px solid #68449a;
-}
-.google {background:#fff;color:#222;width:100%;margin-top:10px}
-.error {color:#ff8585}
-.success {color:#8ee6ae}
-#loading {
-  position:fixed;inset:0;background:#090611;
-  z-index:10;display:flex;align-items:center;
-  justify-content:center;flex-direction:column;
-}
-.spinner {
-  width:38px;height:38px;border:4px solid #38264f;
-  border-top-color:#b77aff;border-radius:50%;
-  animation:spin 1s linear infinite;margin:20px;
-}
-@keyframes spin {to{transform:rotate(360deg)}}
-.avatar {
-  width:90px;height:90px;border-radius:50%;
-  object-fit:cover;background:#30213f;
-  border:2px solid #a66aff;
-}
-footer {text-align:center;color:var(--muted);padding:30px}
-a {color:#c49aff}
+*{box-sizing:border-box}
+body{margin:0;background:#090711;color:white;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#loading{position:fixed;inset:0;background:#090711;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+.logo{font-size:38px;font-weight:900;color:#a56aff;letter-spacing:3px}
+.spinner{width:35px;height:35px;border:3px solid #302044;border-top-color:#a56aff;border-radius:50%;animation:spin 1s linear infinite;margin:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+header{padding:18px 20px;border-bottom:1px solid #292036;display:flex;justify-content:space-between;align-items:center}
+header .logo{font-size:23px}
+main{max-width:850px;margin:auto;padding:20px}
+h1{font-size:27px}
+.muted{color:#aaa}
+.panel{background:#151020;border:1px solid #302044;border-radius:16px;padding:20px;margin:16px 0}
+input,textarea{width:100%;padding:14px;background:#0d0a16;border:1px solid #403052;border-radius:10px;color:white;margin:8px 0}
+textarea{min-height:110px;resize:vertical}
+.btn{background:#8d4bdb;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;margin:5px 0}
+.btn.secondary{background:#292036;border:1px solid #49345e}
+.btn.full{width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{background:#171020;border:1px solid #39274b;border-radius:14px;padding:20px;text-align:left;color:white;min-height:110px}
+.tool strong{display:block;color:#c49aff;margin-bottom:8px;font-size:17px}
+.hidden{display:none!important}
+.preview{max-width:100%;max-height:260px;border-radius:12px;margin-top:12px}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#292036}
+.center{text-align:center}
+.small{font-size:13px;color:#aaa}
+@media(max-width:480px){main{padding:14px}.grid{gap:9px}.tool{padding:14px}}
 </style>
 </head>
-
 <body>
 
 <div id="loading">
   <div class="logo">NOVA AI</div>
   <div class="spinner"></div>
-  <p>A preparar a tua experiência...</p>
+  <p class="muted">A preparar a tua experiência...</p>
 </div>
 
 <header>
   <div class="logo">NOVA AI</div>
-  <button id="headerAccount" class="secondary hidden"
-    onclick="showSection('profile')">Minha conta</button>
+  <button class="btn secondary" id="logoutBtn" onclick="logout()" hidden>Sair</button>
 </header>
 
 <main>
-
-<!-- AUTENTICAÇÃO -->
-<section id="authSection" class="hidden">
-  <div class="hero">
+<section id="auth" class="hidden">
+  <div class="panel center">
     <div class="logo">NOVA AI</div>
-    <h1 class="gradient">A tua criatividade não tem limites.</h1>
-    <p class="muted">Cria, imagina e transforma com inteligência artificial.</p>
-  </div>
-
-  <div class="panel">
-    <h2 id="authTitle">Criar a tua conta</h2>
-    <p class="muted" id="authDescription">
-      Regista-te para começar a utilizar a NOVA AI.
-    </p>
-
-    <form id="authForm">
-      <input id="nameInput" type="text"
-        placeholder="O teu nome" autocomplete="name">
-
-      <input id="emailInput" type="email"
-        placeholder="O teu e-mail" required autocomplete="email">
-
-      <input id="passwordInput" type="password"
-        placeholder="Palavra-passe" required
-        minlength="6" autocomplete="current-password">
-
-      <button class="primary" id="emailButton" type="submit">
-        Criar conta
-      </button>
-    </form>
-
-    <button class="google" id="googleButton">
-      Entrar com Google
-    </button>
-
-    <p id="authMessage" class="center"></p>
-
-    <p class="center">
-      <button class="secondary" id="switchAuth">
-        Já tenho uma conta
-      </button>
-    </p>
-
-    <p class="center">
-      <button class="secondary" id="resetPassword">
-        Esqueci-me da palavra-passe
-      </button>
-    </p>
+    <h1 id="authTitle">Bem-vindo à NOVA AI</h1>
+    <p class="muted">A tua criatividade começa aqui.</p>
+    <input id="email" type="email" placeholder="O teu e-mail" autocomplete="email">
+    <input id="password" type="password" placeholder="A tua palavra-passe" autocomplete="current-password">
+    <button class="btn full" onclick="submitAuth()">Entrar</button>
+    <button class="btn secondary full" onclick="googleLogin()">Continuar com Google</button>
+    <button class="btn secondary full" onclick="toggleAuth()" id="toggleAuthBtn">Criar conta</button>
+    <button class="btn secondary full" onclick="resetPassword()">Esqueci-me da palavra-passe</button>
+    <p class="small" id="authMessage"></p>
   </div>
 </section>
 
-<!-- APLICAÇÃO -->
-<section id="appSection" class="hidden">
-
-  <div class="hero">
-    <p class="muted">BEM-VINDO À NOVA AI</p>
-    <h1>O futuro da criação é <span class="gradient">teu.</span></h1>
-    <p class="muted">Escolhe uma ferramenta e começa a criar.</p>
-  </div>
-
-  <div class="panel">
-    <h2>O que queres criar?</h2>
-    <div class="grid">
-      <button class="tool" onclick="showSection('assistant')">
-        <span>🤖</span>Assistente IA
-      </button>
-      <button class="tool" onclick="showSection('videos')">
-        <span>🎬</span>Gerar vídeos
-      </button>
-      <button class="tool" onclick="showSection('images')">
-        <span>🖼️</span>Criar imagens
-      </button>
-      <button class="tool" onclick="showSection('voice')">
-        <span>🎙️</span>Voz IA
-      </button>
-      <button class="tool" onclick="showSection('captions')">
-        <span>📝</span>Legendas
-      </button>
-      <button class="tool" onclick="showSection('characters')">
-        <span>🧑</span>Personagens
-      </button>
-      <button class="tool" onclick="showSection('editor')">
-        <span>✂️</span>Editor
-      </button>
-      <button class="tool" onclick="showSection('profile')">
-        <span>👤</span>Minha conta
-      </button>
-    </div>
+<section id="home" class="hidden">
+  <h1>O que vamos criar hoje?</h1>
+  <p class="muted">Bem-vindo à tua plataforma de criatividade com IA.</p>
+  <div class="grid">
+    <button class="tool" onclick="showSection('assistant')"><strong>✦ Assistente IA</strong>Conversa com a inteligência artificial.</button>
+    <button class="tool" onclick="showSection('videos')"><strong>▶ Gerar vídeos</strong>Prepara as tuas ideias para vídeos.</button>
+    <button class="tool" onclick="showSection('images')"><strong>▧ Criar imagens</strong>Seleciona uma fotografia do telemóvel.</button>
+    <button class="tool" onclick="showSection('voice')"><strong>♫ Voz IA</strong>Ouve o teu texto em voz alta.</button>
+    <button class="tool" onclick="showSection('captions')"><strong>▤ Legendas</strong>Organiza texto para legendas.</button>
+    <button class="tool" onclick="showSection('characters')"><strong>♙ Personagens</strong>Cria descrições de personagens.</button>
+    <button class="tool" onclick="showSection('editor')"><strong>✎ Editor</strong>Prepara os teus conteúdos.</button>
+    <button class="tool" onclick="showSection('profile')"><strong>◉ Minha conta</strong>Consulta o teu perfil.</button>
   </div>
 </section>
 
-<!-- ASSISTENTE -->
-<section id="assistant" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>🤖 Assistente IA</h2>
-  <textarea id="assistantText" rows="5"
-    placeholder="Escreve a tua pergunta..."></textarea>
-  <button class="primary" onclick="notReady()">Enviar pergunta</button>
-  <p class="muted">A ligação ao serviço de IA será configurada no backend.</p>
+<section id="assistant" class="panel hidden">
+  <h1>Assistente IA</h1>
+  <p class="muted">A ligação a um serviço de inteligência artificial será adicionada numa próxima etapa.</p>
+  <textarea id="assistantText" placeholder="Escreve a tua pergunta..."></textarea>
+  <button class="btn" onclick="notReady()">Enviar</button>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
 </section>
 
-<!-- VÍDEOS -->
-<section id="videos" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>🎬 Gerar vídeos</h2>
-  <textarea rows="4" placeholder="Descreve o vídeo que imaginas..."></textarea>
-  <button class="primary" onclick="notReady()">Gerar vídeo</button>
-  <p class="muted">A geração real será ligada a um serviço de vídeo IA.</p>
+<section id="videos" class="panel hidden">
+  <h1>Gerar vídeos</h1>
+  <p class="muted">Prepara a descrição do vídeo que pretendes criar.</p>
+  <textarea id="videoPrompt" placeholder="Descreve o vídeo que imaginas..."></textarea>
+  <button class="btn" onclick="notReady()">Preparar vídeo com IA</button>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
 </section>
 
-<!-- IMAGENS -->
-<section id="images" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>🖼️ Criar imagens</h2>
-  <p>Escolhe uma fotografia ou escreve uma descrição.</p>
+<section id="images" class="panel hidden">
+  <h1>Criar imagens</h1>
+  <p class="muted">Escolhe uma fotografia do teu dispositivo.</p>
+  <input id="imagePicker" type="file" accept="image/*" hidden onchange="previewImage(event)">
+  <button class="btn" onclick="document.getElementById('imagePicker').click()">Selecionar fotografia</button>
+  <div id="imageArea"></div>
+  <textarea id="imagePrompt" placeholder="O que pretendes criar ou alterar?"></textarea>
+  <button class="btn" onclick="notReady()">Criar imagem com IA</button>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
+</section>
 
-  <input id="imagePicker" type="file" accept="image/*" hidden>
-  <button class="secondary" onclick="document.getElementById('imagePicker').click()">
-    📁 Selecionar foto da galeria
-  </button>
+<section id="voice" class="panel hidden">
+  <h1>Voz IA</h1>
+  <textarea id="voiceText" placeholder="Escreve o texto que queres ouvir..."></textarea>
+  <button class="btn" onclick="speakText()">Ouvir texto</button>
+  <button class="btn secondary" onclick="stopSpeech()">Parar voz</button>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
+</section>
 
+<section id="captions" class="panel hidden">
+  <h1>Legendas</h1>
+  <textarea id="captionText" placeholder="Cola aqui o texto do teu vídeo..."></textarea>
+  <button class="btn" onclick="makeCaptions()">Organizar legendas</button>
+  <div id="captionResult" class="panel hidden"></div>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
+</section>
+
+<section id="characters" class="panel hidden">
+  <h1>Personagens</h1>
+  <input id="characterName" placeholder="Nome da personagem">
+  <textarea id="characterDescription" placeholder="Descreve a aparência e personalidade..."></textarea>
+  <button class="btn" onclick="saveCharacter()">Guardar descrição nesta sessão</button>
+  <div id="characterResult"></div>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
+</section>
+
+<section id="editor" class="panel hidden">
+  <h1>Editor</h1>
+  <textarea id="editorText" placeholder="Escreve ou organiza o teu conteúdo..."></textarea>
+  <button class="btn" onclick="copyEditor()">Copiar texto</button>
+  <button class="btn secondary" onclick="showSection('home')">Voltar</button>
+</section>
+
+<section id="profile" class="panel hidden">
+  <h1>Minha conta</h1>
   <div class="center">
-    <img id="imagePreview" class="hidden"
-      style="max-width:100%;max-height:280px;border-radius:15px;margin:15px 0"
-      alt="Pré-visualização da fotografia">
+    <img id="avatarPreview" class="avatar" alt="Fotografia de perfil">
+    <br>
+    <input id="avatarPicker" type="file" accept="image/*" hidden onchange="previewAvatar(event)">
+    <button class="btn secondary" onclick="document.getElementById('avatarPicker').click()">Escolher fotografia</button>
   </div>
-  <button class="secondary" onclick="removeImage()">Remover fotografia</button>
-  <textarea rows="4" placeholder="Descreve a imagem que queres criar..."></textarea>
-  <button class="primary" onclick="notReady()">Criar imagem</button>
-  <p class="muted">A fotografia selecionada é apenas pré-visualizada neste protótipo. O envio seguro será configurado depois.</p>
+  <p id="profileEmail" class="center"></p>
+  <button class="btn secondary full" onclick="showSection('home')">Voltar ao início</button>
+  <button class="btn full" onclick="logout()">Terminar sessão</button>
 </section>
-
-<!-- VOZ -->
-<section id="voice" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>🎙️ Voz IA</h2>
-  <textarea id="voiceText" rows="4" placeholder="Escreve o texto para ouvir..."></textarea>
-  <button class="primary" onclick="speakText()">Ouvir texto</button>
-  <p class="muted">Utiliza a voz disponível no navegador; ainda não é uma voz IA premium.</p>
-</section>
-
-<!-- LEGENDAS -->
-<section id="captions" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>📝 Legendas</h2>
-  <textarea id="captionText" rows="5" placeholder="Cola aqui o teu texto..."></textarea>
-  <button class="primary" onclick="makeCaptions()">Organizar legendas</button>
-  <pre id="captionOutput" style="white-space:pre-wrap"></pre>
-</section>
-
-<!-- PERSONAGENS -->
-<section id="characters" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>🧑 Personagens</h2>
-  <input id="characterName" placeholder="Nome do personagem">
-  <textarea id="characterDescription" rows="3"
-    placeholder="Descreve o personagem..."></textarea>
-  <button class="primary" onclick="addCharacter()">Adicionar personagem</button>
-  <div id="characterList"></div>
-</section>
-
-<!-- EDITOR -->
-<section id="editor" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>✂️ Editor</h2>
-  <textarea id="editorText" rows="8"
-    placeholder="Escreve ou organiza o teu projeto..."></textarea>
-  <button class="primary" onclick="saveEditor()">Guardar projeto nesta sessão</button>
-  <p id="editorMessage" class="success"></p>
-</section>
-
-<!-- PERFIL -->
-<section id="profile" class="hidden panel">
-  <button class="secondary" onclick="showSection('home')">← Voltar</button>
-  <h2>Minha conta</h2>
-  <div class="center">
-    <img id="avatar" class="avatar" alt="Foto de perfil">
-    <p id="profileName"></p>
-    <p id="profileEmail" class="muted"></p>
-    <input id="profilePicker" type="file" accept="image/*" hidden>
-    <button class="secondary"
-      onclick="document.getElementById('profilePicker').click()">
-      Escolher foto de perfil
-    </button>
-    <p class="muted">A foto fica apenas nesta sessão. O armazenamento permanente será ligado posteriormente.</p>
-    <button class="primary" id="logoutButton">Terminar sessão</button>
-  </div>
-</section>
-
 </main>
 
-<footer>
-  NOVA AI © 2027 — Criatividade e tecnologia.
-</footer>
-
 <script type="module">
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut,
-  sendPasswordResetEmail,
-  updateProfile
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+  sendPasswordResetEmail, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-/* COLOCA AQUI A CONFIGURAÇÃO COMPLETA DO FIREBASE */
 const firebaseConfig = {
-  apiKey: "COLOCA_AQUI_A_API_KEY",
+  apiKey: "AIzaSyBouPI97omtPf0BMgX63jY12AmVhKv-gLM",
   authDomain: "nova-ai-65691.firebaseapp.com",
   projectId: "nova-ai-65691",
-  storageBucket: "COLOCA_AQUI_O_STORAGE_BUCKET",
+  storageBucket: "nova-ai-65691.firebasestorage.app",
   messagingSenderId: "379403505921",
-  appId: "COLOCA_AQUI_O_APP_ID"
+  appId: "1:379403505921:web:bb1375babd28c440cacb00"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+const provider = new GoogleAuthProvider();
 
-let isRegister = true;
-let selectedImageUrl = null;
+let creatingAccount = false;
+let currentUser = null;
 
 const $ = id => document.getElementById(id);
+const message = text => $("authMessage").textContent = text;
 
-function message(text, type = "") {
-  $("authMessage").textContent = text;
-  $("authMessage").className = "center " + type;
-}
-
-function showSection(section) {
-  const sections = [
-    "authSection","appSection","assistant","videos",
-    "images","voice","captions","characters","editor","profile"
-  ];
-  sections.forEach(id => $(id).classList.add("hidden"));
-  $(section === "home" ? "appSection" : section).classList.remove("hidden");
-}
-
-window.showSection = showSection;
-
-function updateAuthMode() {
-  $("authTitle").textContent =
-    isRegister ? "Criar a tua conta" : "Iniciar sessão";
-
-  $("authDescription").textContent =
-    isRegister ? "Regista-te para começar." : "Bem-vindo de volta.";
-
-  $("nameInput").classList.toggle("hidden", !isRegister);
-  $("nameInput").required = isRegister;
-  $("emailButton").textContent =
-    isRegister ? "Criar conta" : "Iniciar sessão";
-  $("switchAuth").textContent =
-    isRegister ? "Já tenho uma conta" : "Ainda não tenho conta";
+window.toggleAuth = () => {
+  creatingAccount = !creatingAccount;
+  $("authTitle").textContent = creatingAccount ? "Criar conta" : "Bem-vindo à NOVA AI";
+  $("toggleAuthBtn").textContent = creatingAccount ? "Já tenho uma conta" : "Criar conta";
+  $("password").autocomplete = creatingAccount ? "new-password" : "current-password";
   message("");
-}
+};
 
-$("switchAuth").addEventListener("click", () => {
-  isRegister = !isRegister;
-  updateAuthMode();
-});
-
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
+window.submitAuth = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) return message("Preenche o e-mail e a palavra-passe.");
+  if (password.length < 6) return message("A palavra-passe deve ter pelo menos 6 caracteres.");
   message("A processar...");
-
-  const email = $("emailInput").value.trim();
-  const password = $("passwordInput").value;
-
   try {
-    if (isRegister) {
-      const name = $("nameInput").value.trim();
-      const result = await createUserWithEmailAndPassword(
-        auth, email, password
-      );
-      await updateProfile(result.user, {displayName:name});
+    if (creatingAccount) {
+      await createUserWithEmailAndPassword(auth, email, password);
     } else {
       await signInWithEmailAndPassword(auth, email, password);
     }
   } catch (error) {
-    message(error.message, "error");
+    message(authError(error.code));
   }
-});
+};
 
-$("googleButton").addEventListener("click", async () => {
-  message("A abrir o acesso Google...");
+window.googleLogin = async () => {
+  message("A abrir o Google...");
   try {
-    await signInWithPopup(auth, googleProvider);
+    await signInWithPopup(auth, provider);
   } catch (error) {
-    message("Não foi possível entrar com Google: " + error.message, "error");
+    message(authError(error.code));
   }
-});
+};
 
-$("resetPassword").addEventListener("click", async () => {
-  const email = $("emailInput").value.trim();
-  if (!email) {
-    message("Escreve primeiro o teu e-mail.", "error");
-    return;
-  }
+window.resetPassword = async () => {
+  const email = $("email").value.trim();
+  if (!email) return message("Escreve primeiro o teu e-mail.");
   try {
     await sendPasswordResetEmail(auth, email);
-    message("Se a conta existir, receberás um e-mail para recuperar a palavra-passe.", "success");
+    message("Enviámos um pedido de recuperação para o teu e-mail.");
   } catch (error) {
-    message(error.message, "error");
+    message(authError(error.code));
   }
-});
+};
 
-$("logoutButton").addEventListener("click", async () => {
+window.logout = async () => {
   try {
     await signOut(auth);
   } catch (error) {
-    alert("Não foi possível terminar a sessão: " + error.message);
+    alert(authError(error.code));
   }
-});
+};
 
-onAuthStateChanged(auth, user => {
-  $("loading").classList.add("hidden");
-  $("headerAccount").classList.toggle("hidden", !user);
-
-  if (user) {
-    $("profileName").textContent = user.displayName || "Utilizador NOVA AI";
-    $("profileEmail").textContent = user.email || "";
-    $("avatar").src = user.photoURL ||
-      "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#30213f"/><text x="50%" y="55%" font-size="42" text-anchor="middle" fill="white">👤</text></svg>'
-      );
-    showSection("home");
-  } else {
-    showSection("authSection");
-  }
-});
-
-function previewFile(file, target) {
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    alert("Seleciona um ficheiro de imagem.");
-    return;
-  }
-  if (file.size > 8 * 1024 * 1024) {
-    alert("A imagem deve ter até 8 MB.");
-    return;
-  }
-  const url = URL.createObjectURL(file);
-  target.src = url;
-  target.classList.remove("hidden");
+function authError(code) {
+  const errors = {
+    "auth/invalid-email":"O e-mail não é válido.",
+    "auth/user-not-found":"Não encontrámos esta conta.",
+    "auth/wrong-password":"Palavra-passe incorreta.",
+    "auth/invalid-credential":"E-mail ou palavra-passe incorretos.",
+    "auth/email-already-in-use":"Este e-mail já tem uma conta.",
+    "auth/weak-password":"Escolhe uma palavra-passe mais forte.",
+    "auth/popup-closed-by-user":"A janela do Google foi fechada.",
+    "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.",
+    "auth/network-request-failed":"Verifica a tua ligação à internet."
+  };
+  return errors[code] || "Não foi possível concluir. Tenta novamente. (" + code + ")";
 }
 
-$("imagePicker").addEventListener("change", event => {
-  const file = event.target.files[0];
-  if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
-  if (file) {
-    selectedImageUrl = URL.createObjectURL(file);
-    $("imagePreview").src = selectedImageUrl;
-    $("imagePreview").classList.remove("hidden");
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  $("loading").classList.add("hidden");
+  $("auth").classList.toggle("hidden", !!user);
+  $("home").classList.toggle("hidden", !user);
+  $("logoutBtn").hidden = !user;
+  if (user) {
+    $("profileEmail").textContent = user.email || "Conta Google";
+    $("avatarPreview").src = user.photoURL || "";
   }
 });
 
-$("profilePicker").addEventListener("change", event => {
-  const file = event.target.files[0];
-  if (file) previewFile(file, $("avatar"));
-});
+window.showSection = id => {
+  document.querySelectorAll("main section").forEach(section => section.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+};
 
-window.removeImage = () => {
-  if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
-  selectedImageUrl = null;
-  $("imagePicker").value = "";
-  $("imagePreview").src = "";
-  $("imagePreview").classList.add("hidden");
+window.previewImage = event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) return alert("Seleciona uma imagem.");
+  const url = URL.createObjectURL(file);
+  $("imageArea").innerHTML = "";
+  const img = document.createElement("img");
+  img.src = url;
+  img.className = "preview";
+  img.alt = "Imagem selecionada";
+  $("imageArea").appendChild(img);
+};
+
+window.previewAvatar = event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) return alert("Seleciona uma imagem.");
+  $("avatarPreview").src = URL.createObjectURL(file);
 };
 
 window.speakText = () => {
   const text = $("voiceText").value.trim();
   if (!text) return alert("Escreve primeiro um texto.");
-  if (!("speechSynthesis" in window)) {
-    return alert("Este navegador não suporta leitura de texto.");
-  }
+  if (!("speechSynthesis" in window)) return alert("A voz não é suportada neste navegador.");
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "pt-PT";
   speechSynthesis.speak(utterance);
 };
 
+window.stopSpeech = () => speechSynthesis.cancel();
+
 window.makeCaptions = () => {
   const text = $("captionText").value.trim();
-  if (!text) return alert("Escreve ou cola um texto.");
-  $("captionOutput").textContent =
-    text.split(/(?<=[.!?])\s+/).filter(Boolean)
-      .map((line, i) => (i + 1) + ". " + line).join("\n");
+  if (!text) return alert("Cola primeiro o teu texto.");
+  const result = $("captionResult");
+  result.textContent = text.split(/(?<=[.!?])\s+/).join("\n\n");
+  result.classList.remove("hidden");
 };
 
-window.addCharacter = () => {
+window.saveCharacter = () => {
   const name = $("characterName").value.trim();
   const description = $("characterDescription").value.trim();
-  if (!name) return alert("Escreve o nome do personagem.");
-  const item = document.createElement("div");
-  item.className = "panel";
-  const heading = document.createElement("strong");
-  heading.textContent = name;
-  const detail = document.createElement("p");
-  detail.textContent = description;
-  item.append(heading, detail);
-  $("characterList").appendChild(item);
-  $("characterName").value = "";
-  $("characterDescription").value = "";
+  if (!name || !description) return alert("Preenche o nome e a descrição.");
+  $("characterResult").textContent = name + ": " + description;
 };
 
-window.saveEditor = () => {
-  $("editorMessage").textContent =
-    "Projeto guardado apenas nesta sessão do navegador.";
+window.copyEditor = async () => {
+  const text = $("editorText").value;
+  if (!text.trim()) return alert("Não há texto para copiar.");
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Texto copiado!");
+  } catch {
+    alert("Não foi possível copiar automaticamente.");
+  }
 };
 
 window.notReady = () => {
-  alert("Esta ferramenta ainda precisa de ligação ao serviço de IA. A interface está preparada.");
+  alert("Esta função ainda precisa de ser ligada ao serviço de IA. A interface está preparada, mas a geração ainda não está ativa.");
 };
-
-updateAuthMode();
 </script>
 </body>
 </html>
+
 
