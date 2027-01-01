@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,76 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA AI</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080b16;
- color:white;
-}
-header{
- padding:22px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #252b40;
-}
-.logo{font-size:25px;font-weight:bold;color:#8c7bff}
-main{padding:25px 20px;text-align:center}
-h1{font-size:32px;margin-top:45px}
-p{color:#aab0c5;line-height:1.6}
-.cards{display:grid;gap:15px;margin-top:35px}
-.card{
- background:#151b2d;
- border:1px solid #303852;
- padding:23px;
- border-radius:16px;
- text-align:left;
-}
-.card h2{font-size:19px}
-.card button{
- background:#7764ff;
- color:white;
- border:0;
- padding:12px 20px;
- border-radius:9px;
- font-weight:bold;
-}
-footer{
- text-align:center;
- padding:30px;
- color:#777f9b;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090711;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#100c20;border-bottom:1px solid #30204d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:bold;color:#b78aff}
+.logo span{color:white}
+header small{color:#aaa}
+main{max-width:850px;margin:auto;padding:22px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#ad78ff}
+.hero p{color:#aaa;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#151023;border:1px solid #34244f;border-radius:15px;padding:22px 15px;text-align:left;color:white;cursor:pointer;min-height:115px}
+.card:active{background:#29183e}
+.card .emoji{font-size:27px}
+.card h3{margin:12px 0 6px}
+.card p{font-size:12px;color:#aaa}
+.page{display:none;padding:22px 0}
+.page.active{display:block}
+.back{background:#29183e;color:white;border:1px solid #7950aa;padding:11px 16px;border-radius:9px;margin-bottom:22px;cursor:pointer}
+.panel{background:#151023;border:1px solid #34244f;padding:20px;border-radius:15px}
+input,textarea,select{width:100%;padding:13px;background:#090711;color:white;border:1px solid #493363;border-radius:9px;margin:10px 0;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;padding:14px;background:linear-gradient(90deg,#7136bd,#a45bfa);border:0;border-radius:9px;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+.note{color:#aaa;font-size:12px;line-height:1.6;margin-top:14px}
+footer{text-align:center;padding:35px;color:#777;font-size:12px}
+@media(max-width:420px){.grid{gap:10px}.card{padding:16px 12px}.hero h1{font-size:29px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">✦ NOVA AI</div>
- <div>☰</div>
+<div class="logo">NOVA <span>AI</span></div>
+<small>Inteligência criativa</small>
 </header>
 <main>
- <h1>O futuro começa aqui.</h1>
- <p>Bem-vindo à NOVA AI.<br>
- A tua plataforma de inteligência artificial.</p>
+<section id="home">
+<div class="hero">
+<h1>O futuro começa com <span>NOVA AI</span></h1>
+<p>Cria, imagina e transforma as tuas ideias com inteligência artificial.</p>
+</div>
+<div class="grid">
+<button class="card" onclick="showPage('assistant')"><div class="emoji">🤖</div><h3>Assistente IA</h3><p>Conversa com a inteligência artificial.</p></button>
+<button class="card" onclick="showPage('video')"><div class="emoji">🎬</div><h3>Gerar vídeos</h3><p>Transforma ideias em vídeos.</p></button>
+<button class="card" onclick="showPage('image')"><div class="emoji">🎨</div><h3>Criar imagens</h3><p>Cria imagens a partir de descrições.</p></button>
+<button class="card" onclick="showPage('voice')"><div class="emoji">🎙️</div><h3>Voz IA</h3><p>Transforma texto em voz.</p></button>
+<button class="card" onclick="showPage('captions')"><div class="emoji">💬</div><h3>Legendas</h3><p>Prepara legendas para os teus vídeos.</p></button>
+<button class="card" onclick="showPage('characters')"><div class="emoji">🧑‍🎤</div><h3>Personagens</h3><p>Organiza as tuas personagens.</p></button>
+<button class="card" onclick="showPage('editor')"><div class="emoji">✂️</div><h3>Editor</h3><p>Organiza os teus projetos.</p></button>
+<button class="card" onclick="showPage('account')"><div class="emoji">👤</div><h3>Minha conta</h3><p>Configurações e perfil.</p></button>
+</div>
+</section>
 
- <div class="cards">
-  <div class="card">
-   <h2>🎬 Gerar vídeos</h2>
-   <p>Transforma as tuas ideias em vídeos criativos.</p>
-   <button onclick="alert('Gerador de vídeos em construção!')">Começar</button>
-  </div>
-  <div class="card">
-   <h2>🖼️ Criar imagens</h2>
-   <p>Explora a criatividade através da inteligência artificial.</p>
-   <button onclick="alert('Gerador de imagens em construção!')">Começar</button>
-  </div>
-  <div class="card">
-   <h2>🤖 Assistente IA</h2>
-   <p>Conversa com a inteligência artificial.</p>
-   <button onclick="alert('Assistente em construção!')">Conversar</button>
-  </div>
- </div>
+<section id="assistant" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>🤖 Assistente IA</h2><br>
+<div class="panel">
+<textarea id="question" placeholder="Escreve a tua pergunta..."></textarea>
+<button class="primary" onclick="demo('assistant')">Enviar pergunta</button>
+<p id="assistantResult" class="note">O assistente será ligado ao serviço de IA numa próxima etapa.</p>
+</div>
+</section>
+
+<section id="video" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>🎬 Gerador de vídeos</h2><br>
+<div class="panel">
+<select><option>Texto para vídeo</option><option>Imagem para vídeo</option></select>
+<textarea placeholder="Descreve o vídeo que queres criar..."></textarea>
+<select><option>Português</option><option>Inglês</option><option>Português do Brasil</option></select>
+<button class="primary" onclick="demo('video')">Preparar vídeo</button>
+<p class="note">A geração real de vídeo será ligada a um serviço externo.</p>
+</div>
+</section>
+
+<section id="image" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>🎨 Criar imagens</h2><br>
+<div class="panel">
+<textarea placeholder="Descreve a imagem que desejas..."></textarea>
+<button class="primary" onclick="demo('image')">Preparar imagem</button>
+<p class="note">A geração de imagens será ligada a um serviço de IA.</p>
+</div>
+</section>
+
+<section id="voice" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>🎙️ Voz IA</h2><br>
+<div class="panel">
+<textarea id="voiceText" placeholder="Escreve o texto para transformar em voz..."></textarea>
+<select><option>Português</option><option>Português do Brasil</option><option>Inglês</option></select>
+<button class="primary" onclick="speak()">Ouvir texto</button>
+<p class="note">Esta versão usa a voz disponível no navegador. Vozes IA avançadas serão adicionadas depois.</p>
+</div>
+</section>
+
+<section id="captions" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>💬 Criar legendas</h2><br>
+<div class="panel">
+<textarea id="captionText" placeholder="Coloca aqui o texto das tuas falas..."></textarea>
+<button class="primary" onclick="makeCaptions()">Organizar legendas</button>
+<textarea id="captionResult" placeholder="As legendas aparecerão aqui..." readonly></textarea>
+</div>
+</section>
+
+<section id="characters" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>🧑‍🎤 Personagens</h2><br>
+<div class="panel">
+<input id="characterName" placeholder="Nome da personagem">
+<textarea id="characterDescription" placeholder="Descrição da personagem..."></textarea>
+<button class="primary" onclick="saveCharacter()">Guardar personagem</button>
+<div id="characterList" class="note"></div>
+</div>
+</section>
+
+<section id="editor" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>✂️ Editor de projetos</h2><br>
+<div class="panel">
+<input id="projectName" placeholder="Nome do projeto">
+<textarea id="projectDescription" placeholder="Notas e ideias do projeto..."></textarea>
+<button class="primary" onclick="saveProject()">Guardar projeto</button>
+<p id="projectResult" class="note"></p>
+</div>
+</section>
+
+<section id="account" class="page">
+<button class="back" onclick="home()">← Voltar</button>
+<h2>👤 Minha conta</h2><br>
+<div class="panel">
+<p>NOVA AI</p>
+<p class="note">Configurações da conta e planos serão adicionados quando o sistema de utilizadores estiver preparado.</p>
+</div>
+</section>
 </main>
-<footer>© 2027 NOVA AI · Criatividade sem limites</footer>
+<footer>NOVA AI © 2027 · Cria sem limites para imaginar.</footer>
+<script>
+function showPage(id){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function home(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('home').style.display='block';
+window.scrollTo(0,0);
+}
+function demo(type){
+alert('Esta ferramenta ainda está em desenvolvimento. A ligação à IA será adicionada numa próxima atualização.');
+}
+function speak(){
+const text=document.getElementById('voiceText').value;
+if(!text.trim()){alert('Escreve primeiro um texto.');return;}
+if(!('speechSynthesis' in window)){alert('O teu navegador não suporta esta função.');return;}
+const utterance=new SpeechSynthesisUtterance(text);
+utterance.lang='pt-PT';
+speechSynthesis.speak(utterance);
+}
+function makeCaptions(){
+const text=document.getElementById('captionText').value.trim();
+if(!text){alert('Escreve primeiro o texto.');return;}
+const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
+document.getElementById('captionResult').value=parts.map((p,i)=>(i+1)+'\n'+p.trim()).join('\n\n');
+}
+function saveCharacter(){
+const name=document.getElementById('characterName').value.trim();
+const description=document.getElementById('characterDescription').value.trim();
+if(!name){alert('Escreve o nome da personagem.');return;}
+const item=document.createElement('p');
+item.textContent='• '+name+' — '+description;
+document.getElementById('characterList').appendChild(item);
+document.getElementById('characterName').value='';
+document.getElementById('characterDescription').value='';
+}
+function saveProject(){
+const name=document.getElementById('projectName').value.trim();
+if(!name){alert('Escreve o nome do projeto.');return;}
+document.getElementById('projectResult').textContent='Projeto criado nesta sessão: '+name;
+}
+</script>
 </body>
 </html>
