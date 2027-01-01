@@ -1,191 +1,559 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
 <title>NOVA AI</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090711;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#100c20;border-bottom:1px solid #30204d;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:bold;color:#b78aff}
-.logo span{color:white}
-header small{color:#aaa}
-main{max-width:850px;margin:auto;padding:22px}
-.hero{text-align:center;padding:35px 10px}
-.hero h1{font-size:34px;margin-bottom:12px}
-.hero h1 span{color:#ad78ff}
-.hero p{color:#aaa;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#151023;border:1px solid #34244f;border-radius:15px;padding:22px 15px;text-align:left;color:white;cursor:pointer;min-height:115px}
-.card:active{background:#29183e}
-.card .emoji{font-size:27px}
-.card h3{margin:12px 0 6px}
-.card p{font-size:12px;color:#aaa}
-.page{display:none;padding:22px 0}
-.page.active{display:block}
-.back{background:#29183e;color:white;border:1px solid #7950aa;padding:11px 16px;border-radius:9px;margin-bottom:22px;cursor:pointer}
-.panel{background:#151023;border:1px solid #34244f;padding:20px;border-radius:15px}
-input,textarea,select{width:100%;padding:13px;background:#090711;color:white;border:1px solid #493363;border-radius:9px;margin:10px 0;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-.primary{width:100%;padding:14px;background:linear-gradient(90deg,#7136bd,#a45bfa);border:0;border-radius:9px;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.note{color:#aaa;font-size:12px;line-height:1.6;margin-top:14px}
-footer{text-align:center;padding:35px;color:#777;font-size:12px}
-@media(max-width:420px){.grid{gap:10px}.card{padding:16px 12px}.hero h1{font-size:29px}}
+:root {
+  --bg:#090611;
+  --panel:#151020;
+  --purple:#9147ff;
+  --light:#c7a3ff;
+  --text:#fff;
+  --muted:#aaa1b8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea {font:inherit}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:13px 17px;
+  color:white;
+  background:var(--purple);
+  font-weight:bold;
+}
+button:disabled {opacity:.5;cursor:not-allowed}
+input,textarea {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  color:white;
+  background:#21182e;
+  border:1px solid #49375f;
+  border-radius:10px;
+}
+header {
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #30223e;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:#bd8cff;
+  letter-spacing:2px;
+}
+small,.muted {color:var(--muted)}
+main {max-width:1000px;margin:auto;padding:20px}
+.panel {
+  background:var(--panel);
+  border:1px solid #30223e;
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.center {text-align:center}
+.hidden {display:none!important}
+.hero {padding:35px 15px;text-align:center}
+.hero h1 {font-size:36px}
+.gradient {
+  background:linear-gradient(90deg,#a65cff,#e0b8ff);
+  color:transparent;
+  background-clip:text;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
+}
+.tool {
+  background:#1b1428;
+  border:1px solid #48345f;
+  border-radius:16px;
+  padding:20px 12px;
+  text-align:center;
+  min-height:115px;
+}
+.tool span {display:block;font-size:27px;margin-bottom:12px}
+.primary {width:100%;margin-top:10px}
+.secondary {
+  background:#30213f;
+  border:1px solid #68449a;
+}
+.google {background:#fff;color:#222;width:100%;margin-top:10px}
+.error {color:#ff8585}
+.success {color:#8ee6ae}
+#loading {
+  position:fixed;inset:0;background:#090611;
+  z-index:10;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;
+}
+.spinner {
+  width:38px;height:38px;border:4px solid #38264f;
+  border-top-color:#b77aff;border-radius:50%;
+  animation:spin 1s linear infinite;margin:20px;
+}
+@keyframes spin {to{transform:rotate(360deg)}}
+.avatar {
+  width:90px;height:90px;border-radius:50%;
+  object-fit:cover;background:#30213f;
+  border:2px solid #a66aff;
+}
+footer {text-align:center;color:var(--muted);padding:30px}
+a {color:#c49aff}
 </style>
 </head>
+
 <body>
+
+<div id="loading">
+  <div class="logo">NOVA AI</div>
+  <div class="spinner"></div>
+  <p>A preparar a tua experiência...</p>
+</div>
+
 <header>
-<div class="logo">NOVA <span>AI</span></div>
-<small>Inteligência criativa</small>
+  <div class="logo">NOVA AI</div>
+  <button id="headerAccount" class="secondary hidden"
+    onclick="showSection('profile')">Minha conta</button>
 </header>
+
 <main>
-<section id="home">
-<div class="hero">
-<h1>O futuro começa com <span>NOVA AI</span></h1>
-<p>Cria, imagina e transforma as tuas ideias com inteligência artificial.</p>
-</div>
-<div class="grid">
-<button class="card" onclick="showPage('assistant')"><div class="emoji">🤖</div><h3>Assistente IA</h3><p>Conversa com a inteligência artificial.</p></button>
-<button class="card" onclick="showPage('video')"><div class="emoji">🎬</div><h3>Gerar vídeos</h3><p>Transforma ideias em vídeos.</p></button>
-<button class="card" onclick="showPage('image')"><div class="emoji">🎨</div><h3>Criar imagens</h3><p>Cria imagens a partir de descrições.</p></button>
-<button class="card" onclick="showPage('voice')"><div class="emoji">🎙️</div><h3>Voz IA</h3><p>Transforma texto em voz.</p></button>
-<button class="card" onclick="showPage('captions')"><div class="emoji">💬</div><h3>Legendas</h3><p>Prepara legendas para os teus vídeos.</p></button>
-<button class="card" onclick="showPage('characters')"><div class="emoji">🧑‍🎤</div><h3>Personagens</h3><p>Organiza as tuas personagens.</p></button>
-<button class="card" onclick="showPage('editor')"><div class="emoji">✂️</div><h3>Editor</h3><p>Organiza os teus projetos.</p></button>
-<button class="card" onclick="showPage('account')"><div class="emoji">👤</div><h3>Minha conta</h3><p>Configurações e perfil.</p></button>
-</div>
+
+<!-- AUTENTICAÇÃO -->
+<section id="authSection" class="hidden">
+  <div class="hero">
+    <div class="logo">NOVA AI</div>
+    <h1 class="gradient">A tua criatividade não tem limites.</h1>
+    <p class="muted">Cria, imagina e transforma com inteligência artificial.</p>
+  </div>
+
+  <div class="panel">
+    <h2 id="authTitle">Criar a tua conta</h2>
+    <p class="muted" id="authDescription">
+      Regista-te para começar a utilizar a NOVA AI.
+    </p>
+
+    <form id="authForm">
+      <input id="nameInput" type="text"
+        placeholder="O teu nome" autocomplete="name">
+
+      <input id="emailInput" type="email"
+        placeholder="O teu e-mail" required autocomplete="email">
+
+      <input id="passwordInput" type="password"
+        placeholder="Palavra-passe" required
+        minlength="6" autocomplete="current-password">
+
+      <button class="primary" id="emailButton" type="submit">
+        Criar conta
+      </button>
+    </form>
+
+    <button class="google" id="googleButton">
+      Entrar com Google
+    </button>
+
+    <p id="authMessage" class="center"></p>
+
+    <p class="center">
+      <button class="secondary" id="switchAuth">
+        Já tenho uma conta
+      </button>
+    </p>
+
+    <p class="center">
+      <button class="secondary" id="resetPassword">
+        Esqueci-me da palavra-passe
+      </button>
+    </p>
+  </div>
 </section>
 
-<section id="assistant" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>🤖 Assistente IA</h2><br>
-<div class="panel">
-<textarea id="question" placeholder="Escreve a tua pergunta..."></textarea>
-<button class="primary" onclick="demo('assistant')">Enviar pergunta</button>
-<p id="assistantResult" class="note">O assistente será ligado ao serviço de IA numa próxima etapa.</p>
-</div>
+<!-- APLICAÇÃO -->
+<section id="appSection" class="hidden">
+
+  <div class="hero">
+    <p class="muted">BEM-VINDO À NOVA AI</p>
+    <h1>O futuro da criação é <span class="gradient">teu.</span></h1>
+    <p class="muted">Escolhe uma ferramenta e começa a criar.</p>
+  </div>
+
+  <div class="panel">
+    <h2>O que queres criar?</h2>
+    <div class="grid">
+      <button class="tool" onclick="showSection('assistant')">
+        <span>🤖</span>Assistente IA
+      </button>
+      <button class="tool" onclick="showSection('videos')">
+        <span>🎬</span>Gerar vídeos
+      </button>
+      <button class="tool" onclick="showSection('images')">
+        <span>🖼️</span>Criar imagens
+      </button>
+      <button class="tool" onclick="showSection('voice')">
+        <span>🎙️</span>Voz IA
+      </button>
+      <button class="tool" onclick="showSection('captions')">
+        <span>📝</span>Legendas
+      </button>
+      <button class="tool" onclick="showSection('characters')">
+        <span>🧑</span>Personagens
+      </button>
+      <button class="tool" onclick="showSection('editor')">
+        <span>✂️</span>Editor
+      </button>
+      <button class="tool" onclick="showSection('profile')">
+        <span>👤</span>Minha conta
+      </button>
+    </div>
+  </div>
 </section>
 
-<section id="video" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>🎬 Gerador de vídeos</h2><br>
-<div class="panel">
-<select><option>Texto para vídeo</option><option>Imagem para vídeo</option></select>
-<textarea placeholder="Descreve o vídeo que queres criar..."></textarea>
-<select><option>Português</option><option>Inglês</option><option>Português do Brasil</option></select>
-<button class="primary" onclick="demo('video')">Preparar vídeo</button>
-<p class="note">A geração real de vídeo será ligada a um serviço externo.</p>
-</div>
+<!-- ASSISTENTE -->
+<section id="assistant" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>🤖 Assistente IA</h2>
+  <textarea id="assistantText" rows="5"
+    placeholder="Escreve a tua pergunta..."></textarea>
+  <button class="primary" onclick="notReady()">Enviar pergunta</button>
+  <p class="muted">A ligação ao serviço de IA será configurada no backend.</p>
 </section>
 
-<section id="image" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>🎨 Criar imagens</h2><br>
-<div class="panel">
-<textarea placeholder="Descreve a imagem que desejas..."></textarea>
-<button class="primary" onclick="demo('image')">Preparar imagem</button>
-<p class="note">A geração de imagens será ligada a um serviço de IA.</p>
-</div>
+<!-- VÍDEOS -->
+<section id="videos" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>🎬 Gerar vídeos</h2>
+  <textarea rows="4" placeholder="Descreve o vídeo que imaginas..."></textarea>
+  <button class="primary" onclick="notReady()">Gerar vídeo</button>
+  <p class="muted">A geração real será ligada a um serviço de vídeo IA.</p>
 </section>
 
-<section id="voice" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>🎙️ Voz IA</h2><br>
-<div class="panel">
-<textarea id="voiceText" placeholder="Escreve o texto para transformar em voz..."></textarea>
-<select><option>Português</option><option>Português do Brasil</option><option>Inglês</option></select>
-<button class="primary" onclick="speak()">Ouvir texto</button>
-<p class="note">Esta versão usa a voz disponível no navegador. Vozes IA avançadas serão adicionadas depois.</p>
-</div>
+<!-- IMAGENS -->
+<section id="images" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>🖼️ Criar imagens</h2>
+  <p>Escolhe uma fotografia ou escreve uma descrição.</p>
+
+  <input id="imagePicker" type="file" accept="image/*" hidden>
+  <button class="secondary" onclick="document.getElementById('imagePicker').click()">
+    📁 Selecionar foto da galeria
+  </button>
+
+  <div class="center">
+    <img id="imagePreview" class="hidden"
+      style="max-width:100%;max-height:280px;border-radius:15px;margin:15px 0"
+      alt="Pré-visualização da fotografia">
+  </div>
+  <button class="secondary" onclick="removeImage()">Remover fotografia</button>
+  <textarea rows="4" placeholder="Descreve a imagem que queres criar..."></textarea>
+  <button class="primary" onclick="notReady()">Criar imagem</button>
+  <p class="muted">A fotografia selecionada é apenas pré-visualizada neste protótipo. O envio seguro será configurado depois.</p>
 </section>
 
-<section id="captions" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>💬 Criar legendas</h2><br>
-<div class="panel">
-<textarea id="captionText" placeholder="Coloca aqui o texto das tuas falas..."></textarea>
-<button class="primary" onclick="makeCaptions()">Organizar legendas</button>
-<textarea id="captionResult" placeholder="As legendas aparecerão aqui..." readonly></textarea>
-</div>
+<!-- VOZ -->
+<section id="voice" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>🎙️ Voz IA</h2>
+  <textarea id="voiceText" rows="4" placeholder="Escreve o texto para ouvir..."></textarea>
+  <button class="primary" onclick="speakText()">Ouvir texto</button>
+  <p class="muted">Utiliza a voz disponível no navegador; ainda não é uma voz IA premium.</p>
 </section>
 
-<section id="characters" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>🧑‍🎤 Personagens</h2><br>
-<div class="panel">
-<input id="characterName" placeholder="Nome da personagem">
-<textarea id="characterDescription" placeholder="Descrição da personagem..."></textarea>
-<button class="primary" onclick="saveCharacter()">Guardar personagem</button>
-<div id="characterList" class="note"></div>
-</div>
+<!-- LEGENDAS -->
+<section id="captions" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>📝 Legendas</h2>
+  <textarea id="captionText" rows="5" placeholder="Cola aqui o teu texto..."></textarea>
+  <button class="primary" onclick="makeCaptions()">Organizar legendas</button>
+  <pre id="captionOutput" style="white-space:pre-wrap"></pre>
 </section>
 
-<section id="editor" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>✂️ Editor de projetos</h2><br>
-<div class="panel">
-<input id="projectName" placeholder="Nome do projeto">
-<textarea id="projectDescription" placeholder="Notas e ideias do projeto..."></textarea>
-<button class="primary" onclick="saveProject()">Guardar projeto</button>
-<p id="projectResult" class="note"></p>
-</div>
+<!-- PERSONAGENS -->
+<section id="characters" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>🧑 Personagens</h2>
+  <input id="characterName" placeholder="Nome do personagem">
+  <textarea id="characterDescription" rows="3"
+    placeholder="Descreve o personagem..."></textarea>
+  <button class="primary" onclick="addCharacter()">Adicionar personagem</button>
+  <div id="characterList"></div>
 </section>
 
-<section id="account" class="page">
-<button class="back" onclick="home()">← Voltar</button>
-<h2>👤 Minha conta</h2><br>
-<div class="panel">
-<p>NOVA AI</p>
-<p class="note">Configurações da conta e planos serão adicionados quando o sistema de utilizadores estiver preparado.</p>
-</div>
+<!-- EDITOR -->
+<section id="editor" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>✂️ Editor</h2>
+  <textarea id="editorText" rows="8"
+    placeholder="Escreve ou organiza o teu projeto..."></textarea>
+  <button class="primary" onclick="saveEditor()">Guardar projeto nesta sessão</button>
+  <p id="editorMessage" class="success"></p>
 </section>
+
+<!-- PERFIL -->
+<section id="profile" class="hidden panel">
+  <button class="secondary" onclick="showSection('home')">← Voltar</button>
+  <h2>Minha conta</h2>
+  <div class="center">
+    <img id="avatar" class="avatar" alt="Foto de perfil">
+    <p id="profileName"></p>
+    <p id="profileEmail" class="muted"></p>
+    <input id="profilePicker" type="file" accept="image/*" hidden>
+    <button class="secondary"
+      onclick="document.getElementById('profilePicker').click()">
+      Escolher foto de perfil
+    </button>
+    <p class="muted">A foto fica apenas nesta sessão. O armazenamento permanente será ligado posteriormente.</p>
+    <button class="primary" id="logoutButton">Terminar sessão</button>
+  </div>
+</section>
+
 </main>
-<footer>NOVA AI © 2027 · Cria sem limites para imaginar.</footer>
-<script>
-function showPage(id){
-document.getElementById('home').style.display='none';
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+
+<footer>
+  NOVA AI © 2027 — Criatividade e tecnologia.
+</footer>
+
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut,
+  sendPasswordResetEmail,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+/* COLOCA AQUI A CONFIGURAÇÃO COMPLETA DO FIREBASE */
+const firebaseConfig = {
+  apiKey: "COLOCA_AQUI_A_API_KEY",
+  authDomain: "nova-ai-65691.firebaseapp.com",
+  projectId: "nova-ai-65691",
+  storageBucket: "COLOCA_AQUI_O_STORAGE_BUCKET",
+  messagingSenderId: "379403505921",
+  appId: "COLOCA_AQUI_O_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+let isRegister = true;
+let selectedImageUrl = null;
+
+const $ = id => document.getElementById(id);
+
+function message(text, type = "") {
+  $("authMessage").textContent = text;
+  $("authMessage").className = "center " + type;
 }
-function home(){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById('home').style.display='block';
-window.scrollTo(0,0);
+
+function showSection(section) {
+  const sections = [
+    "authSection","appSection","assistant","videos",
+    "images","voice","captions","characters","editor","profile"
+  ];
+  sections.forEach(id => $(id).classList.add("hidden"));
+  $(section === "home" ? "appSection" : section).classList.remove("hidden");
 }
-function demo(type){
-alert('Esta ferramenta ainda está em desenvolvimento. A ligação à IA será adicionada numa próxima atualização.');
+
+window.showSection = showSection;
+
+function updateAuthMode() {
+  $("authTitle").textContent =
+    isRegister ? "Criar a tua conta" : "Iniciar sessão";
+
+  $("authDescription").textContent =
+    isRegister ? "Regista-te para começar." : "Bem-vindo de volta.";
+
+  $("nameInput").classList.toggle("hidden", !isRegister);
+  $("nameInput").required = isRegister;
+  $("emailButton").textContent =
+    isRegister ? "Criar conta" : "Iniciar sessão";
+  $("switchAuth").textContent =
+    isRegister ? "Já tenho uma conta" : "Ainda não tenho conta";
+  message("");
 }
-function speak(){
-const text=document.getElementById('voiceText').value;
-if(!text.trim()){alert('Escreve primeiro um texto.');return;}
-if(!('speechSynthesis' in window)){alert('O teu navegador não suporta esta função.');return;}
-const utterance=new SpeechSynthesisUtterance(text);
-utterance.lang='pt-PT';
-speechSynthesis.speak(utterance);
+
+$("switchAuth").addEventListener("click", () => {
+  isRegister = !isRegister;
+  updateAuthMode();
+});
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  message("A processar...");
+
+  const email = $("emailInput").value.trim();
+  const password = $("passwordInput").value;
+
+  try {
+    if (isRegister) {
+      const name = $("nameInput").value.trim();
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+      await updateProfile(result.user, {displayName:name});
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+  } catch (error) {
+    message(error.message, "error");
+  }
+});
+
+$("googleButton").addEventListener("click", async () => {
+  message("A abrir o acesso Google...");
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    message("Não foi possível entrar com Google: " + error.message, "error");
+  }
+});
+
+$("resetPassword").addEventListener("click", async () => {
+  const email = $("emailInput").value.trim();
+  if (!email) {
+    message("Escreve primeiro o teu e-mail.", "error");
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message("Se a conta existir, receberás um e-mail para recuperar a palavra-passe.", "success");
+  } catch (error) {
+    message(error.message, "error");
+  }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert("Não foi possível terminar a sessão: " + error.message);
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  $("loading").classList.add("hidden");
+  $("headerAccount").classList.toggle("hidden", !user);
+
+  if (user) {
+    $("profileName").textContent = user.displayName || "Utilizador NOVA AI";
+    $("profileEmail").textContent = user.email || "";
+    $("avatar").src = user.photoURL ||
+      "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#30213f"/><text x="50%" y="55%" font-size="42" text-anchor="middle" fill="white">👤</text></svg>'
+      );
+    showSection("home");
+  } else {
+    showSection("authSection");
+  }
+});
+
+function previewFile(file, target) {
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Seleciona um ficheiro de imagem.");
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    alert("A imagem deve ter até 8 MB.");
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  target.src = url;
+  target.classList.remove("hidden");
 }
-function makeCaptions(){
-const text=document.getElementById('captionText').value.trim();
-if(!text){alert('Escreve primeiro o texto.');return;}
-const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
-document.getElementById('captionResult').value=parts.map((p,i)=>(i+1)+'\n'+p.trim()).join('\n\n');
-}
-function saveCharacter(){
-const name=document.getElementById('characterName').value.trim();
-const description=document.getElementById('characterDescription').value.trim();
-if(!name){alert('Escreve o nome da personagem.');return;}
-const item=document.createElement('p');
-item.textContent='• '+name+' — '+description;
-document.getElementById('characterList').appendChild(item);
-document.getElementById('characterName').value='';
-document.getElementById('characterDescription').value='';
-}
-function saveProject(){
-const name=document.getElementById('projectName').value.trim();
-if(!name){alert('Escreve o nome do projeto.');return;}
-document.getElementById('projectResult').textContent='Projeto criado nesta sessão: '+name;
-}
+
+$("imagePicker").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+  if (file) {
+    selectedImageUrl = URL.createObjectURL(file);
+    $("imagePreview").src = selectedImageUrl;
+    $("imagePreview").classList.remove("hidden");
+  }
+});
+
+$("profilePicker").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (file) previewFile(file, $("avatar"));
+});
+
+window.removeImage = () => {
+  if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+  selectedImageUrl = null;
+  $("imagePicker").value = "";
+  $("imagePreview").src = "";
+  $("imagePreview").classList.add("hidden");
+};
+
+window.speakText = () => {
+  const text = $("voiceText").value.trim();
+  if (!text) return alert("Escreve primeiro um texto.");
+  if (!("speechSynthesis" in window)) {
+    return alert("Este navegador não suporta leitura de texto.");
+  }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pt-PT";
+  speechSynthesis.speak(utterance);
+};
+
+window.makeCaptions = () => {
+  const text = $("captionText").value.trim();
+  if (!text) return alert("Escreve ou cola um texto.");
+  $("captionOutput").textContent =
+    text.split(/(?<=[.!?])\s+/).filter(Boolean)
+      .map((line, i) => (i + 1) + ". " + line).join("\n");
+};
+
+window.addCharacter = () => {
+  const name = $("characterName").value.trim();
+  const description = $("characterDescription").value.trim();
+  if (!name) return alert("Escreve o nome do personagem.");
+  const item = document.createElement("div");
+  item.className = "panel";
+  const heading = document.createElement("strong");
+  heading.textContent = name;
+  const detail = document.createElement("p");
+  detail.textContent = description;
+  item.append(heading, detail);
+  $("characterList").appendChild(item);
+  $("characterName").value = "";
+  $("characterDescription").value = "";
+};
+
+window.saveEditor = () => {
+  $("editorMessage").textContent =
+    "Projeto guardado apenas nesta sessão do navegador.";
+};
+
+window.notReady = () => {
+  alert("Esta ferramenta ainda precisa de ligação ao serviço de IA. A interface está preparada.");
+};
+
+updateAuthMode();
 </script>
 </body>
 </html>
+
